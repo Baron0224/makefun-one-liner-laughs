@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One-Liner Laughs: A Beginner's Joke Bounty (v1).
+"""One-Liner Laughs: A Beginner's Joke Bounty (v2).
 
 Gate: program writes /output/entry.txt, UTF-8, 1-200
 chars, not only whitespace; one single short sentence
@@ -38,13 +38,11 @@ WINNER (81 chars): DRAFT B. A purer one-sentence
 joke than the houseplant line: the excuse
 contradicts itself in one breath (1, 2), and the
 final word carries the laugh (3).
+v2 (round 1: 730/3574, score 597610): v1's two-beat contradiction worked; v2 adds a third bureaucratic beat - a reminder to cancel - so the joke escalates instead of stopping, with the laugh still on the final word (criteria 2, 3, 4).
 """
 import os
 
-ENTRY = (
-    "I tried to be spontaneous once, but I "
-    "scheduled it for Tuesday, then rescheduled."
-)
+ENTRY = "I tried to be spontaneous once, but I scheduled it for Tuesday, rescheduled it to Thursday, then set a reminder to cancel."
 
 
 def main():
@@ -53,7 +51,7 @@ def main():
     assert ENTRY.strip() == ENTRY and ENTRY.strip()
     assert ENTRY.encode("utf-8").decode("utf-8") == ENTRY
     # One sentence, punchline on the final word (criteria 1, 3):
-    assert ENTRY.count(".") == 1 and ENTRY.endswith("rescheduled.")
+    assert ENTRY.count(".") == 1 and ENTRY.endswith("reminder to cancel.")
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     try:
